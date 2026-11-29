@@ -4,13 +4,13 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -19,9 +19,8 @@ import com.testmu.playground.pages.IframeDemoPage;
 import com.testmu.playground.pages.JavaScriptAlertsPage;
 import com.testmu.playground.pages.PlaygroundPage;
 import com.testmu.playground.pages.ShadowDomPage;
-import utils.DomDumper;
 
-public class PlaygroundScenarioTest {
+public class PlaygroundScenarioTest<JavaScriptExecutor> {
     private static final String PROMPT_NAME = "Selenium User";
     private static final String IFRAME_TEXT = "Iframe interaction verified";
     private static final String SHADOW_NAME = "Shadow User";
@@ -93,5 +92,7 @@ public class PlaygroundScenarioTest {
         Assert.assertEquals(shadowDomPage.getEmailValue(), SHADOW_EMAIL);
         shadowDomPage.saveSectionScreenshot(
                 Path.of("screenshots", "shadow-dom-section.png").toAbsolutePath());
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("lambda-status=passed");
     }
 }
