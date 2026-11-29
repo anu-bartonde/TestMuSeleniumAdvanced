@@ -2,15 +2,15 @@ package com.testmu.playground.tests;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.HashMap;
+
 import java.util.List;
 
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Optional;
+
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -21,7 +21,6 @@ import com.testmu.playground.pages.FileUploadPage;
 import com.testmu.playground.pages.PlaygroundPage;
 import com.testmu.playground.pages.SlidersPage;
 import com.testmu.playground.pages.TableSortPage;
-import utils.DomDumper;
 
 public class PlaygroundWidgetsScenarioTest {
     private WebDriver driver;
@@ -72,6 +71,8 @@ public class PlaygroundWidgetsScenarioTest {
         openDemo("Dynamic Data Loading");
         String loadedData = new DynamicDataPage(driver).loadAndReadData();
         Assert.assertFalse(loadedData.isBlank(), "Dynamically loaded data must not be empty.");
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("lambda-status=passed");
     }
 
     private void openDemo(String linkText) throws IOException {
