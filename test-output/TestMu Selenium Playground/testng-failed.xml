@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite thread-count="3" parallel="classes" name="Failed suite [TestMu Selenium Playground]" guice-stage="DEVELOPMENT">
+  <test thread-count="3" parallel="classes" name="PlaygroundWidgetsScenarioTest(failed)">
+    <parameter name="os" value="macOS Sonoma"/>
+    <parameter name="browser" value="edge"/>
+    <parameter name="browserVersion" value="latest-1"/>
+    <parameter name="gridUrl" value=""/>
+    <classes>
+      <class name="com.testmu.playground.tests.PlaygroundWidgetsScenarioTest">
+        <methods>
+          <include name="verifySlidersProgressSortingUploadAndDynamicData"/>
+          <include name="setUp"/>
+          <include name="tearDown"/>
+        </methods>
+      </class> <!-- com.testmu.playground.tests.PlaygroundWidgetsScenarioTest -->
+    </classes>
+  </test> <!-- PlaygroundWidgetsScenarioTest(failed) -->
+</suite> <!-- Failed suite [TestMu Selenium Playground] -->

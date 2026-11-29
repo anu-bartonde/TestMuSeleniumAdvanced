@@ -28,9 +28,9 @@ public class PlaygroundWidgetsScenarioTest {
     private PlaygroundPage playground;
 
     @BeforeClass(alwaysRun = true)
-    @Parameters({"platform", "browser","browserVersion", "os", "gridUrl"})
-    public void setUp(String platform, String browser, String browserVersion, String os, @Optional("") String gridUrl) {
-        DriverManager.startDriver(platform,browser, browserVersion, os, gridUrl);
+    @Parameters({"browser","browserVersion", "os"})
+    public void setUp(String browser, String browserVersion, String os) {
+        DriverManager.startDriver(browser, browserVersion, os);
         driver = DriverManager.getDriver();
         playground = new PlaygroundPage(driver);
     }
@@ -42,15 +42,15 @@ public class PlaygroundWidgetsScenarioTest {
 
     @Test(timeOut = 180_000)
     public void verifySlidersProgressSortingUploadAndDynamicData() throws Exception {
-        openDemoAndDump("Drag & Drop Sliders", "widgets-sliders");
+        openDemo("Drag & Drop Sliders");
         Assert.assertEquals(new SlidersPage(driver).moveSliderTo(95), "95",
                 "The displayed slider value should be 95.");
 
-        openDemoAndDump("JQuery Download Progress bars", "widgets-progress");
+        openDemo("JQuery Download Progress bars");
         Assert.assertEquals(new DownloadProgressPage(driver).downloadAndWaitForCompletion(), "Complete!",
                 "The download should report completion after reaching 100%.");
 
-        openDemoAndDump("Table Sort & Search", "widgets-table");
+        openDemo("Table Sort & Search");
         List<List<String>> rows = new TableSortPage(driver).sortByAgeAndReadVisibleRows();
         Assert.assertTrue(rows.size() > 1, "There should be multiple visible rows to verify sorting.");
         Integer previousAge = null;
@@ -64,19 +64,19 @@ public class PlaygroundWidgetsScenarioTest {
             previousAge = age;
         }
 
-        openDemoAndDump("Upload File Demo", "widgets-upload");
+        openDemo("Upload File Demo");
         Assert.assertEquals(new FileUploadPage(driver).upload(
                 Path.of("src", "test", "resources", "upload-fixture.pdf")), "File Successfully Uploaded",
                 "The upload should report success.");
 
-        openDemoAndDump("Dynamic Data Loading", "widgets-dynamic-data");
+        openDemo("Dynamic Data Loading");
         String loadedData = new DynamicDataPage(driver).loadAndReadData();
         Assert.assertFalse(loadedData.isBlank(), "Dynamically loaded data must not be empty.");
     }
 
-    private void openDemoAndDump(String linkText, String dumpName) throws IOException {
+    private void openDemo(String linkText) throws IOException {
         playground.open();
         playground.openDemo(linkText);
-        DomDumper.savePageSource(driver, dumpName);
+
     }
 }

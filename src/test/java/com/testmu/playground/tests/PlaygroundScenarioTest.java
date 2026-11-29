@@ -10,6 +10,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -31,10 +32,11 @@ public class PlaygroundScenarioTest {
     private PlaygroundPage playground;
 
     @BeforeClass(alwaysRun = true)
-    @Parameters({"browser", "os"})
-    public void setUp(String browser, String os) {
+    @Parameters({"browser","browserVersion", "os"})
+    public void setUp(String browser, String browserVersion, String os) 
+    {
         operatingSystem = os;
-        DriverManager.startDriver(browser);
+        DriverManager.startDriver(browser,browserVersion,os);
         driver = DriverManager.getDriver();
         playground = new PlaygroundPage(driver);
     }
@@ -47,8 +49,6 @@ public class PlaygroundScenarioTest {
     @Test(timeOut = 180_000)
     public void verifyPlaygroundWindowAlertsIframeAndShadowDom() throws Exception {
         playground.open();
-        DomDumper.savePageSource(driver, "playground-home");
-
         String parentHandle = driver.getWindowHandle();
         playground.openTableSortAndSearchInNewTab(operatingSystem);
         new WebDriverWait(driver, java.time.Duration.ofSeconds(15))
@@ -70,7 +70,6 @@ public class PlaygroundScenarioTest {
         Assert.assertEquals(driver.getWindowHandles().size(), 1, "Only the parent window should remain.");
 
         playground.openDemo("Javascript Alerts");
-        DomDumper.savePageSource(driver, "javascript-alerts");
         JavaScriptAlertsPage alertsPage = new JavaScriptAlertsPage(driver);
         Assert.assertTrue(alertsPage.dismissConfirm().contains("Cancel"),
                 "The confirm result should report that the dialog was dismissed.");
@@ -79,7 +78,6 @@ public class PlaygroundScenarioTest {
 
         playground.open();
         playground.openDemo("iFrame Demo");
-        DomDumper.savePageSource(driver, "iframe-demo");
         IframeDemoPage iframePage = new IframeDemoPage(driver);
         Assert.assertEquals(iframePage.enterTextInsideFrame(IFRAME_TEXT), IFRAME_TEXT,
                 "The text entered inside the iframe should be retained.");
@@ -89,7 +87,6 @@ public class PlaygroundScenarioTest {
 
         playground.open();
         playground.openDemo("Shadow DOM");
-        DomDumper.savePageSource(driver, "shadow-dom");
         ShadowDomPage shadowDomPage = new ShadowDomPage(driver);
         shadowDomPage.enterValues(SHADOW_NAME, SHADOW_EMAIL);
         Assert.assertEquals(shadowDomPage.getNameValue(), SHADOW_NAME);
