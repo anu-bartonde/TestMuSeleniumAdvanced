@@ -5,7 +5,6 @@
         <parameter name="browser" value="chrome"/>
         <parameter name="browserVersion" value="latest"/>
         <parameter name="os" value="windows11"/>
-        <parameter name="platform" value=""/>
         <classes>
             <class name="com.testmu.playground.tests.PlaygroundScenarioTest"/>
         </classes>
@@ -15,7 +14,6 @@
         <parameter name="browser" value="edge"/>
          <parameter name="browserVersion" value="latest-1"/>
         <parameter name="os" value="macOS Sonoma"/>
-        <parameter name="gridUrl" value=""/>
         <classes>
             <class name="com.testmu.playground.tests.PlaygroundWidgetsScenarioTest"/>
         </classes>
