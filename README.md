@@ -20,5 +20,8 @@ The suite runs two independent scenario in parallel mode. Parallel execution at 
 
 **Screenshot:**
 
-<img width="1919" height="998" alt="testMuParallelExecution" src="https://github.com/user-attachments/assets/6acf5b7b-3cd9-4ca8-ad9f-691bb84d4a38" />
+<img width="1919" height="998" alt="testMuParallelExecutionStarted" src="https://github.com/user-attachments/assets/d651a4d0-fa78-4f86-893a-3558f72f5c64" />
+<img width="1917" height="998" alt="testMuParallelExecutionPassed" src="https://github.com/user-attachments/assets/65abe8f7-7eed-447a-9e71-c7ad4abe84f5" />
+
+
 
